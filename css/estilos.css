@@ -1,0 +1,258 @@
+
+/* RESET */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* VARIÁVEIS */
+:root {
+  --primary: #3b82f6;
+  --primary-dark: #1d4ed8;
+  --bg: #f1f5f9;
+  --white: #ffffff;
+  --text: #000000;
+  --text-light: #0e0e0f;
+  --border: #ffffff;
+}
+
+/* BODY */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, #3b82f6, #9333ea, #0ea5e9);
+  color: var(--text);
+  line-height: 1.6;
+  position: relative;
+}
+
+/* HEADER */
+header {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+header h1 {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  max-width: 600px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* NAV */
+nav {
+  background: var(--white);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  list-style: none;
+  padding: 14px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: all .25s ease;
+}
+
+nav a:hover {
+  background: var(--primary);
+  color: rgb(0, 0, 0);
+  transform: translateY(-2px);
+}
+
+/* MAIN */
+main {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 35px;
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+}
+
+/* SEÇÕES */
+section {
+  margin-bottom: 40px;
+  transition: all .25s ease;
+}
+
+section:hover {
+  transform: translateY(-4px);
+}
+
+/* TÍTULOS */
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+  color: var(--text);
+  position: relative;
+}
+
+h2::after {
+  content: "";
+  width: 40px;
+  height: 3px;
+  background: var(--primary);
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  border-radius: 10px;
+}
+
+/* TEXTOS */
+p {
+  color: var(--text-light);
+  margin-bottom: 14px;
+}
+
+/* LISTAS */
+ul, ol {
+  list-style: none;
+  padding: 0;
+}
+
+ul li, ol li {
+  padding: 10px 0 10px 22px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+/* ÍCONE */
+ul li::before {
+  content: "➤";
+  color: var(--primary);
+  position: absolute;
+  left: 0;
+  font-size: 14px;
+}
+
+/* LINKS */
+a {
+  color: var(--primary);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+  background: var(--text);
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 30px;
+  margin-top: 50px;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+  header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+  main {
+    margin: 20px;
+    padding: 20px;
+  }
+}
+/* FORMULÁRIO */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+input, textarea {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-top: 5px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+.perfil {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-top: 20px;
+  border: 3px solid white;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+.card {
+  display: block;
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+body::before {
+  content: "";
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(59,130,246,0.2), transparent 70%);
+  top: -100px;
+  left: -100px;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(147,51,234,0.2), transparent 70%);
+  bottom: -100px;
+  right: -100px;
+  z-index: -1;
+}
